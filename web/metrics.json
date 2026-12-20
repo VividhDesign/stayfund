@@ -1,0 +1,67 @@
+{
+  "trained_on": "stand-in: made-up rows, not real pets",
+  "rows": 15000,
+  "class_shares": [
+    0.03,
+    0.21,
+    0.27,
+    0.22,
+    0.27
+  ],
+  "cv_grouped_by_rescuer": {
+    "prior": {
+      "qwk_argmax": -0.004,
+      "qwk_rounded_mean": 0.0,
+      "accuracy": 0.2658,
+      "log_loss": 1.4734,
+      "long_stay_brier": 0.1971,
+      "wait_days_mae": 40.6621,
+      "long_stay_auc": 0.4897
+    },
+    "logistic": {
+      "qwk_argmax": 0.4946,
+      "qwk_rounded_mean": 0.4481,
+      "accuracy": 0.4103,
+      "log_loss": 1.2921,
+      "long_stay_brier": 0.1496,
+      "wait_days_mae": 31.6353,
+      "long_stay_auc": 0.7966
+    },
+    "gradient_boosting": {
+      "qwk_argmax": 0.4819,
+      "qwk_rounded_mean": 0.424,
+      "accuracy": 0.4022,
+      "log_loss": 1.3109,
+      "long_stay_brier": 0.1511,
+      "wait_days_mae": 32.2315,
+      "long_stay_auc": 0.7923
+    }
+  },
+  "long_stay_weights": {
+    "age_log": 1.067,
+    "pure_breed": -0.431,
+    "no_photo": 0.408,
+    "group_listing": 0.324,
+    "is_cat": -0.306,
+    "photo_log": -0.305,
+    "desc_words_log": -0.207,
+    "health_issue": 0.205,
+    "sterilized": 0.199,
+    "vaccinated": 0.182,
+    "fee_log": 0.15,
+    "has_video": -0.073,
+    "state_selangor": -0.069,
+    "age_baby": 0.058,
+    "state_kuala_lumpur": -0.046,
+    "fee_free": -0.043,
+    "state_penang": -0.025,
+    "age_senior": 0.021,
+    "size_large": -0.009,
+    "state_perak": -0.008,
+    "fur_long": 0.007,
+    "size_small": 0.005,
+    "male": -0.004,
+    "dewormed": 0.003,
+    "state_johor": 0.003
+  }
+}

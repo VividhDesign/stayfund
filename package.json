@@ -1,0 +1,11 @@
+{
+  "name": "stayfund",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Predict how long a shelter pet will wait, and fund the wait.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "license": "MIT"
+}
