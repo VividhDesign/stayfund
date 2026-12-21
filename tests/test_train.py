@@ -56,6 +56,29 @@ class NotebookTest(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
+    def test_find_csv_skips_sample_submission(self):
+        # Kaggle's layout: sample_submission.csv has the target column and sorts before train.csv.
+        import importlib.util
+        import pandas as pd
+        spec = importlib.util.spec_from_file_location("make_notebook", os.path.join(ROOT, "scripts", "make_notebook.py"))
+        nb = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(nb)
+        root = tempfile.mkdtemp()
+        files = {
+            "petfinder-adoption-prediction/test/sample_submission.csv": "PetID,AdoptionSpeed\n",
+            "petfinder-adoption-prediction/train/train.csv": "PetID,RescuerID,AdoptionSpeed\n",
+            "petfinder-pawpularity-score/sample_submission.csv": "Id,Pawpularity\n",
+            "petfinder-pawpularity-score/train.csv": "Id,Eyes,Pawpularity\n",
+        }
+        for rel, text in files.items():
+            os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
+            with open(os.path.join(root, rel), "w") as f:
+                f.write(text)
+        ns = {"pd": pd}
+        exec(nb.FIND, ns)
+        self.assertTrue(ns["find_csv"]("AdoptionSpeed", "RescuerID", root=root).endswith("train/train.csv"))
+        self.assertTrue(ns["find_csv"]("Pawpularity", "Eyes", root=root).endswith("pawpularity-score/train.csv"))
+
 
 if __name__ == "__main__":
     unittest.main()

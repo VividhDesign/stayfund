@@ -59,17 +59,19 @@ tested code are the same.
 FIND = """
 import glob
 
-def find_csv(column):
-    for path in sorted(glob.glob("/kaggle/input/**/*.csv", recursive=True)):
+def find_csv(*columns, root="/kaggle/input"):
+    # Needs every column: sample_submission.csv also has AdoptionSpeed / Pawpularity
+    # and sorts before train.csv.
+    for path in sorted(glob.glob(root + "/**/*.csv", recursive=True)):
         try:
-            if column in pd.read_csv(path, nrows=0).columns:
+            if set(columns) <= set(pd.read_csv(path, nrows=0).columns):
                 return path
         except Exception:
             pass
     return None
 
-adoption = find_csv("AdoptionSpeed")
-pawpularity = find_csv("Pawpularity")
+adoption = find_csv("AdoptionSpeed", "RescuerID")
+pawpularity = find_csv("Pawpularity", "Eyes")
 print("Adoption Prediction:", adoption)
 print("Pawpularity:", pawpularity)
 """
